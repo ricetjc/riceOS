@@ -10,3 +10,6 @@ internal installation intact. No riceOS image is available yet.
 
 Debian for OpenFrame has been tested as a USB-booted development environment
 on the Joggler. See [USB boot and recovery](docs/usb-boot.md).
+
+The countdown timer library can be built and tested on a Linux development PC.
+See [Host build and tests](docs/host-build.md).
