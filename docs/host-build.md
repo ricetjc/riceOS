@@ -32,6 +32,35 @@ also runs these commands on Linux for pull requests and pushes to `main`.
 
 The host build does not produce a Joggler executable or a bootable image.
 
+## Desktop simulator
+
+The optional simulator uses LVGL 9.2.2 (pinned to commit
+`7f07a129e8d77f4984fff8e623fd5be18ff42e74`) and SDL2.
+It has been tested with SDL 2.32.4 on Debian under WSL2 with WSLg.
+
+In addition to the host build requirements, install:
+
+```sh
+sudo apt install git libsdl2-dev
+```
+
+From the repository root, configure, build and launch:
+
+```sh
+cmake -S . -B build/simulator -G Ninja -DCMAKE_BUILD_TYPE=Debug -DRICEOS_BUILD_SIMULATOR=ON
+cmake --build build/simulator
+./build/simulator/riceos_simulator
+```
+
+The first configuration requires network access to fetch LVGL. The
+simulator opens a fixed 800 × 480 window and accepts mouse input.
+Start, pause, resume and reset operate on a fixed one-minute countdown.
+Expiry is indicated on screen and reset clears it. Duration selection,
+a dedicated expiry dialogue and the final font assets are not implemented yet.
+
+The normal host build remains independent of the graphical dependencies.
+Close the simulator window to exit.
+
 ## Countdown behaviour
 
 - Starting sets a new deadline; reset clears the timer and cancels any pending

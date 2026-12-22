@@ -16,3 +16,28 @@ if(BUILD_TESTING)
         add_test(NAME timer.${test_name} COMMAND timer_tests ${test_name})
     endforeach()
 endif()
+
+option(RICEOS_BUILD_SIMULATOR "Build the SDL desktop simulator" OFF)
+if(RICEOS_BUILD_SIMULATOR)
+    find_package(SDL2 CONFIG REQUIRED)
+
+    include(FetchContent)
+    set(LV_CONF_PATH "${CMAKE_CURRENT_SOURCE_DIR}/src/platform/lv_conf.h")
+    set(LV_CONF_BUILD_DISABLE_EXAMPLES ON)
+    set(LV_CONF_BUILD_DISABLE_DEMOS ON)
+    set(LV_CONF_BUILD_DISABLE_THORVG_INTERNAL ON)
+
+    FetchContent_Declare(lvgl
+        GIT_REPOSITORY https://github.com/lvgl/lvgl.git
+        GIT_TAG 7f07a129e8d77f4984fff8e623fd5be18ff42e74 # v9.2.2
+    )
+    FetchContent_MakeAvailable(lvgl)
+    target_link_libraries(lvgl PRIVATE SDL2::SDL2)
+
+    add_executable(riceos_simulator
+        src/platform/desktop.cpp
+        src/apps/timer_screen.cpp
+    )
+    target_link_libraries(riceos_simulator PRIVATE riceos_core lvgl::lvgl SDL2::SDL2)
+    set_target_properties(riceos_simulator PROPERTIES CXX_EXTENSIONS OFF)
+endif()
