@@ -26,11 +26,46 @@ cmake --build build/host
 ctest --test-dir build/host --output-on-failure --no-tests=error
 ```
 
-There are nine countdown test cases. The tests pass explicit monotonic clock
+There are ten countdown test cases. The tests pass explicit monotonic clock
 readings to the timer, rather than waiting for real time to pass. GitHub Actions
 also runs these commands on Linux for pull requests and pushes to `main`.
 
 The host build does not produce a Joggler executable or a bootable image.
+
+## Desktop simulator
+
+The optional simulator uses LVGL 9.2.2 (pinned to commit
+`7f07a129e8d77f4984fff8e623fd5be18ff42e74`) and SDL2.
+It has been tested with SDL 2.32.4 on Debian under WSL2 with WSLg.
+
+In addition to the host build requirements, install:
+
+```sh
+sudo apt install git libsdl2-dev
+```
+
+From the repository root, configure, build and launch:
+
+```sh
+cmake -S . -B build/simulator -G Ninja -DCMAKE_BUILD_TYPE=Debug -DRICEOS_BUILD_SIMULATOR=ON
+cmake --build build/simulator
+./build/simulator/riceos_simulator
+```
+
+The first configuration requires network access to fetch LVGL. The
+simulator opens an 800 × 480 window. Add `--portrait` for 480 × 800.
+Tap a number to enter it, use the step buttons or select a preset, then
+press Start. Reset and Restart use the original duration, excluding any
+extra minutes. The selection lasts until the simulator closes.
+
+The alert stays on screen until dismissed or restarted. Where SDL audio
+is available, a chime repeats for up to 60 seconds by default. Use
+`--chime-seconds 6` for a short alert or `--chime-seconds 0` for silence.
+The Linux clock source is `CLOCK_BOOTTIME`. This includes guest Linux
+suspend time but does not wake the device or guarantee WSL host sleep behaviour.
+
+The normal host build remains independent of the graphical dependencies.
+Close the simulator window to exit.
 
 ## Countdown behaviour
 

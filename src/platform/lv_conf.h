@@ -1,0 +1,14 @@
+#ifndef LV_CONF_H
+#define LV_CONF_H
+
+#define LV_COLOR_DEPTH 32
+#define LV_MEM_SIZE (512 * 1024U)
+#define LV_USE_SDL 1
+#define LV_SDL_ACCELERATED 0
+#define LV_USE_TINY_TTF 1
+#define LV_TINY_TTF_CACHE_GLYPH_CNT 12
+#define LV_FONT_MONTSERRAT_16 1
+#define LV_FONT_MONTSERRAT_24 1
+#define LV_FONT_MONTSERRAT_48 1
+
+#endif
