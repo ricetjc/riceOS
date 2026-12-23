@@ -13,7 +13,7 @@ namespace riceos {
 // Queue a short, fading tone. SDL plays it independently of the UI loop.
 class Chime {
 public:
-    explicit Chime(std::chrono::seconds timeout) : timeout_(timeout) {
+    explicit Chime(std::chrono::seconds timeout, double amplitude = 0.11) : timeout_(timeout) {
         if (timeout.count() == 0) return;
         SDL_AudioSpec spec{};
         spec.freq = rate;
@@ -30,7 +30,7 @@ public:
             const double t = static_cast<double>(i) / rate;
             const double phase = 2 * std::numbers::pi * 523.25 * t;
             const double envelope = std::min(1.0, t * 50) * std::exp(-6 * t);
-            tone_[i] = static_cast<float>(0.11 * envelope * (std::sin(phase) + 0.3 * std::sin(2 * phase)));
+            tone_[i] = static_cast<float>(amplitude * envelope * (std::sin(phase) + 0.3 * std::sin(2 * phase)));
         }
         SDL_PauseAudioDevice(device_, 0);
     }
@@ -53,7 +53,7 @@ public:
             active_ = false;
         } else if (now >= next_) {
             SDL_QueueAudio(device_, tone_.data(), tone_.size() * sizeof(float));
-            next_ = now + std::chrono::seconds{3};
+            next_ = now + std::chrono::milliseconds{1500};
         }
     }
 

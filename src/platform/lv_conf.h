@@ -3,7 +3,6 @@
 
 #define LV_COLOR_DEPTH 32
 #define LV_MEM_SIZE (512 * 1024U)
-#define LV_USE_SDL 1
 #define LV_SDL_ACCELERATED 0
 #define LV_USE_TINY_TTF 1
 #define LV_TINY_TTF_CACHE_GLYPH_CNT 12
