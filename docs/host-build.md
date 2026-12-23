@@ -59,13 +59,16 @@ press Start. Reset and Restart use the original duration, excluding any
 extra minutes. The selection lasts until the simulator closes.
 
 The alert stays on screen until dismissed or restarted. Where SDL audio
-is available, a chime repeats for up to 60 seconds by default. Use
+is available, a chime repeats every 1.5 seconds for up to 60 seconds by default. Use
 `--chime-seconds 6` for a short alert or `--chime-seconds 0` for silence.
 The Linux clock source is `CLOCK_BOOTTIME`. This includes guest Linux
 suspend time but does not wake the device or guarantee WSL host sleep behaviour.
 
 The normal host build remains independent of the graphical dependencies.
 Close the simulator window to exit.
+
+For a 32-bit Linux framebuffer and touchscreen build, see
+[Joggler build and deployment](joggler-build.md).
 
 ## Countdown behaviour
 

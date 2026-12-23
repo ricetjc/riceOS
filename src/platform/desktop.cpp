@@ -3,27 +3,12 @@
 #include "src/drivers/sdl/lv_sdl_mouse.h"
 #include "../apps/timer_screen.hpp"
 #include "chime.hpp"
+#include "boot_clock.hpp"
 
 #include <SDL2/SDL.h>
 #include <iostream>
 #include <charconv>
-#include <cstdio>
-#include <cstdlib>
 #include <string_view>
-#include <time.h>
-
-namespace {
-// All timer readings share one origin and include Linux suspend time.
-riceos::Timer::TimePoint boot_time() {
-    timespec value{};
-    if (clock_gettime(CLOCK_BOOTTIME, &value) != 0) {
-        std::perror("CLOCK_BOOTTIME");
-        std::exit(EXIT_FAILURE);
-    }
-    return riceos::Timer::TimePoint{std::chrono::seconds{value.tv_sec} +
-                                    std::chrono::nanoseconds{value.tv_nsec}};
-}
-}
 
 int main(int argc, char** argv) {
     bool portrait = false;
@@ -63,11 +48,11 @@ int main(int argc, char** argv) {
 
     lv_sdl_mouse_create();
     riceos::Countdown countdown;
-    riceos::TimerScreen timer_screen(lv_screen_active(), countdown, boot_time);
+    riceos::TimerScreen timer_screen(lv_screen_active(), countdown, riceos::boot_time);
     {
         riceos::Chime chime{std::chrono::seconds{timeout}};
         while (lv_display_get_default() != nullptr) {
-            const auto now = boot_time();
+            const auto now = riceos::boot_time();
             if (countdown.update(now)) chime.start(now);
             chime.update(countdown.state() == riceos::Timer::State::Expired, now);
             timer_screen.refresh(now);

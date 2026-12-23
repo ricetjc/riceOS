@@ -1,6 +1,6 @@
 # riceOS
 
-A Linux touchscreen system for the O2 Joggler. The planned interface uses
+A Linux touchscreen system for the O2 Joggler. The interface uses
 C++ and LVGL on the built-in 800 × 480 display.
 
 ## Status
@@ -17,3 +17,6 @@ See [Host build and tests](docs/host-build.md).
 The optional SDL desktop simulator includes a duration picker, countdown
 ring and full-screen completion alert at 800 × 480 or 480 × 800.
 See [Desktop simulator](docs/host-build.md#desktop-simulator).
+
+The same timer runs on the Joggler's built-in display and touchscreen with
+an audible completion alert. See [Joggler build and deployment](docs/joggler-build.md).
