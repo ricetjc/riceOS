@@ -5,6 +5,8 @@
 namespace riceos::theme {
 
 inline constexpr std::uint32_t canvas = 0x0B1524;
+inline constexpr std::uint32_t brand = 0x3679D5;
+inline constexpr std::uint32_t success = 0x6BD6AD;
 inline constexpr std::uint32_t surface = 0x13243A;
 inline constexpr std::uint32_t raised = 0x1E3550;
 inline constexpr std::uint32_t text = 0xE7EFF8;

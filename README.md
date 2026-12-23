@@ -14,6 +14,6 @@ on the Joggler. See [USB boot and recovery](docs/usb-boot.md).
 The countdown timer library can be built and tested on a Linux development PC.
 See [Host build and tests](docs/host-build.md).
 
-An optional SDL desktop simulator displays the timer at 800 × 480 and supports
-starting, pausing, resuming and resetting a one-minute countdown.
+The optional SDL desktop simulator includes a duration picker, countdown
+ring and full-screen completion alert at 800 × 480 or 480 × 800.
 See [Desktop simulator](docs/host-build.md#desktop-simulator).

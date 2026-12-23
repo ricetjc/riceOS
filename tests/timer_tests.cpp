@@ -1,4 +1,5 @@
 #include "timer.hpp"
+#include "countdown.hpp"
 
 #include <cstdlib>
 #include <iostream>
@@ -113,6 +114,28 @@ void restart() {
     check(timer.update(origin + 55s), "start replaces an active countdown");
 }
 
+void countdown() {
+    riceos::Countdown session;
+    session.select(0s);
+    session.start(origin);
+    check(session.state() == Timer::State::Idle, "zero cannot start from the selector");
+    session.select(5min);
+    session.start(origin);
+    session.pause(origin + 163s);
+    session.add_minute(origin + 200s);
+    check(session.state() == Timer::State::Paused, "extension preserves pause");
+    check(session.remaining(origin + 300s) == 197s && session.total() == 6min, "paused extension");
+    session.reset();
+    check(session.remaining(origin + 300s) == 5min, "reset restores original selection");
+    session.start(origin + 300s);
+    session.add_minute(origin + 301s);
+    check(session.remaining(origin + 302s) == 358s, "extension continues counting");
+    session.add_minute(origin + 660s);
+    check(session.update(origin + 661s), "extension cannot revive an expired timer");
+    session.start(origin + 662s);
+    check(session.remaining(origin + 662s) == 5min, "restart uses original selection");
+}
+
 void zero_duration() {
     Timer timer;
     timer.start(0s, origin);
@@ -129,7 +152,7 @@ int main(int argc, char* argv[]) {
     const struct { std::string_view name; void (*run)(); } tests[] = {
         {"idle", idle}, {"start", start}, {"pause", pause}, {"resume", resume},
         {"reset", reset}, {"expiry", expiry}, {"delayed", delayed},
-        {"restart", restart}, {"zero_duration", zero_duration},
+        {"restart", restart}, {"zero_duration", zero_duration}, {"countdown", countdown},
     };
 
     if (argc == 2) {
